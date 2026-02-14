@@ -16,12 +16,12 @@ Widget myButton(
       //   borderRadius: BorderRadius.circular(8),
       // ),
 
-      // disabledColor: Colors.green.withOpacity(0.9),
+      // disabledColor: Colors.green.withValues(alpha:0.9),
       // elevation: 2,
       // onPressed: loading! ? null : () => onPressed!(),
       style: ElevatedButton.styleFrom(
         backgroundColor: MyColors.kGreenColor,
-        disabledBackgroundColor: MyColors.kGreenColorTint.withOpacity(0.5),
+        disabledBackgroundColor: MyColors.kGreenColorTint.withValues(alpha:0.5),
         elevation: 2,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8),
@@ -65,7 +65,7 @@ Widget myButton2(
       //   borderRadius: BorderRadius.circular(8),
       // ),
 
-      // disabledColor: Colors.green.withOpacity(0.9),
+      // disabledColor: Colors.green.withValues(alpha:0.9),
       // elevation: 2,
       // onPressed: loading! ? null : () => onPressed!(),
       style: ElevatedButton.styleFrom(

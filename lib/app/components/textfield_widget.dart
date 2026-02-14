@@ -20,7 +20,7 @@ Widget textFieldWidget1({
       borderRadius: BorderRadius.circular(6),
       boxShadow: [
         BoxShadow(
-          color: Colors.black.withOpacity(0.05),
+          color: Colors.black.withValues(alpha:0.05),
           spreadRadius: 4,
           blurRadius: 10,
           offset: const Offset(0, 8),
@@ -35,7 +35,7 @@ Widget textFieldWidget1({
       textAlignVertical: TextAlignVertical.center,
       style: Theme.of(context).textTheme.displaySmall!.copyWith(
             fontWeight: FontWeight.w400,
-            color: Colors.black87.withOpacity(0.9),
+            color: Colors.black87.withValues(alpha:0.9),
             fontSize: 16,
           ),
       controller: controller,
@@ -94,7 +94,7 @@ Widget textFieldPasswordWidget1({
       borderRadius: BorderRadius.circular(6),
       boxShadow: [
         BoxShadow(
-          color: Colors.black.withOpacity(0.05),
+          color: Colors.black.withValues(alpha:0.05),
           spreadRadius: 4,
           blurRadius: 10,
           offset: const Offset(0, 8),
@@ -109,7 +109,7 @@ Widget textFieldPasswordWidget1({
       textAlignVertical: TextAlignVertical.center,
       style: Theme.of(context).textTheme.displaySmall!.copyWith(
             fontWeight: FontWeight.w400,
-            color: Colors.black87.withOpacity(0.9),
+            color: Colors.black87.withValues(alpha:0.9),
             fontSize: 16,
           ),
       controller: controller,
@@ -239,7 +239,7 @@ Widget phoneFieldWidget({
       color: Colors.white,
       boxShadow: [
         BoxShadow(
-          color: Colors.black.withOpacity(0.05),
+          color: Colors.black.withValues(alpha:0.05),
           spreadRadius: 3,
           blurRadius: 10,
         )
@@ -262,7 +262,7 @@ Widget phoneFieldWidget({
         Container(
           width: 0.4,
           height: 55,
-          color: Colors.black.withOpacity(0.2),
+          color: Colors.black.withValues(alpha:0.2),
         ),
         Expanded(
           flex: 5,

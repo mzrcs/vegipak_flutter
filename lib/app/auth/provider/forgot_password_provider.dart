@@ -64,7 +64,7 @@ class ForgotPasswordProvider extends ChangeNotifier {
         await sp.setString('verifyemail', forgotEmail);
       }
 
-      await _userServices.forgorPassword(data).then((value) {
+      await _userServices.forgotPassword(data).then((value) {
         if (value != null) {
           setLoading(false);
 

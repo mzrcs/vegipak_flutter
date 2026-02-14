@@ -116,8 +116,9 @@ class _LoginState extends State<Login> {
   }
 
   void launchURL(String url) async {
-    if (await canLaunch(url)) {
-      await launch(url);
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri);
     } else {
       throw 'Could not launch $url';
     }
@@ -267,7 +268,7 @@ class _LoginState extends State<Login> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 18,
-                          color: Theme.of(context).errorColor,
+                          color: Theme.of(context).colorScheme.error,
                           //fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -327,7 +328,7 @@ class _LoginState extends State<Login> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 18,
-                          color: Theme.of(context).errorColor,
+                          color: Theme.of(context).colorScheme.error,
                           //fontWeight: FontWeight.w600
                         ),
                       ),
@@ -346,7 +347,7 @@ class _LoginState extends State<Login> {
                     child: Checkbox(
                       value: _isRememberMe,
                       checkColor: Colors.green,
-                      activeColor: Colors.white54.withOpacity(0.1),
+                      activeColor: Colors.white54.withValues(alpha: 0.1),
                       onChanged: (value) {
                         _setRememberMe();
                         // SharedPreferences prefs = await _prefs;
@@ -411,7 +412,7 @@ class _LoginState extends State<Login> {
                           const EdgeInsets.only(left: 16, right: 16, bottom: 5),
                       width: double.infinity,
                       child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(primary: Colors.green),
+                        style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
                         onPressed: _submitButtonClick,
                         child: const Text(
                           'Sign In',

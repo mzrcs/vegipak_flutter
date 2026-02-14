@@ -9,7 +9,7 @@ import '../../../model/product/product_model.dart';
 
 class ProductProvider extends ChangeNotifier {
   ProductProvider(context) {
-    getVegitableProduct(context);
+    Future.microtask(() => getVegitableProduct(context));
   }
 
   int gridView = 2;
@@ -49,12 +49,10 @@ class ProductProvider extends ChangeNotifier {
   final searchController = TextEditingController();
   getSearchResult(String value) {
     searchProductList.clear();
-    notifyListeners();
     for (var index in productList) {
       if (index.englishName.toString().toLowerCase().contains(
             value.toLowerCase(),
           )) {
-        notifyListeners();
         ProductModel data = ProductModel(
           id: index.id,
           englishName: index.englishName,
@@ -68,11 +66,10 @@ class ProductProvider extends ChangeNotifier {
           createAt: index.createAt,
           updateAt: index.updateAt,
         );
-        notifyListeners();
         searchProductList.add(data);
-        notifyListeners();
       }
     }
+    notifyListeners();
   }
 
 

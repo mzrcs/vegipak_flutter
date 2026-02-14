@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:vegipak/app/core/constants/my_colors.dart';
 // import '../auth/check_sign_in_prov.dart';
 import '../utils/routes/routes_name.dart';
 import '../utils/size_config.dart';

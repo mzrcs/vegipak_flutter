@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vegipak/app/core/constants/my_colors.dart';
@@ -22,7 +21,7 @@ class VegiProductCardItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(12.r),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.3),
+            color: Colors.grey.withValues(alpha:0.3),
             spreadRadius: 1.0,
             blurRadius: 10,
             offset: Offset(0.h, 6.w),
@@ -44,24 +43,15 @@ class VegiProductCardItem extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: grid == 3 ? 35.r : 50.r,
-                  backgroundColor: Colors.white.withOpacity(0.2),
+                  backgroundColor: Colors.white.withValues(alpha:0.2),
                 ),
                 Padding(
                   padding: const EdgeInsets.all(12.0),
                   child: Hero(
                     tag: product,
-                    child: CachedNetworkImage(
-                      fadeInDuration: const Duration(milliseconds: 300),
-                      placeholder: (context, url) => CircleAvatar(
-                        radius: grid == 3 ? 35.r : 50.r,
-                        backgroundColor: Colors.white.withOpacity(0.2),
-                      ),
-                      imageBuilder: (context, imageProvider) => Container(
-                        decoration: BoxDecoration(
-                          image: DecorationImage(image: imageProvider),
-                        ),
-                      ),
-                      imageUrl: product.imageUrl,
+                    child: Image.asset(
+                      product.imageUrl,
+                      fit: BoxFit.contain,
                     ),
                   ),
                 ),

@@ -137,7 +137,7 @@ class _MyCartScreenState extends State<MyCartScreen> {
                   color: Colors.green,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.grey.withOpacity(1),
+                      color: Colors.grey.withValues(alpha: 1),
                       spreadRadius: 5,
                       blurRadius: 7,
                       offset: const Offset(0, 3), // changes position of shadow
@@ -192,7 +192,7 @@ class _MyCartScreenState extends State<MyCartScreen> {
                     alignment: Alignment.bottomRight,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        primary: Colors.white,
+                        backgroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(50)),
                       ),

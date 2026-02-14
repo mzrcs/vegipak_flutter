@@ -47,7 +47,7 @@ class _AllVegitablesState extends State<AllVegitables> {
             children: [
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  primary: gridView == 2 ? Colors.green : Colors.grey,
+                  backgroundColor: gridView == 2 ? Colors.green : Colors.grey,
                 ),
                 onPressed: () {
                   setState(() {
@@ -62,7 +62,7 @@ class _AllVegitablesState extends State<AllVegitables> {
               ),
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  primary: gridView == 3 ? Colors.green : Colors.grey,
+                  backgroundColor: gridView == 3 ? Colors.green : Colors.grey,
                 ),
                 onPressed: () {
                   setState(() {
@@ -164,7 +164,7 @@ class _AllVegitablesState extends State<AllVegitables> {
                                     child: CircleAvatar(
                                       radius: 55,
                                       backgroundColor:
-                                          Colors.green.withOpacity(0.5),
+                                          Colors.green.withValues(alpha: 0.5),
                                     ),
                                   ),
                                   Image.asset(

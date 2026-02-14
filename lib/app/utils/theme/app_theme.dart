@@ -17,12 +17,12 @@ import 'package:vegipak/app/core/constants/my_colors.dart';
 //   static const redLight = Color(0xFFFFF1F0);
 //   static const blueLight = Color(0xFFF5F9FF);
 //   static List<Color> redGiftGradientColors = [
-//     const Color(0xFFFCCAC6).withOpacity(0.3),
-//     const Color(0xFFDB5449).withOpacity(0.3),
+//     const Color(0xFFFCCAC6).withValues(alpha:0.3),
+//     const Color(0xFFDB5449).withValues(alpha:0.3),
 //   ];
 //   static List<Color> greenGiftGradientColors = [
-//     const Color(0xFF89D980).withOpacity(0.3),
-//     const Color(0xFF34BA25).withOpacity(0.3),
+//     const Color(0xFF89D980).withValues(alpha:0.3),
+//     const Color(0xFF34BA25).withValues(alpha:0.3),
 //   ];
 //   static const redTextColor = Color(0xFFD05045);
 //   static const greenTextColor = Color(0xFF8CC153);
@@ -36,7 +36,7 @@ import 'package:vegipak/app/core/constants/my_colors.dart';
 //     primaryColor: splash,
 //     scaffoldBackgroundColor: Colors.white,
 //     textTheme: TextTheme(
-//       subtitle1: TextStyle(color: Colors.white.withOpacity(0.7), inherit: true),
+//       subtitle1: TextStyle(color: Colors.white.withValues(alpha:0.7), inherit: true),
 //     ),
 //     brightness: Brightness.light,
 //     backgroundColor: Colors.white,
@@ -164,13 +164,13 @@ class AppTheme {
     return ThemeData(
 
       switchTheme: SwitchThemeData(
-        thumbColor: MaterialStateColor.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        thumbColor: WidgetStateColor.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return MyColors.kGreenColor;
           }
           return Colors.white;
         }),
-        trackColor: MaterialStateColor.resolveWith((states) => Colors.grey),
+        trackColor: WidgetStateColor.resolveWith((states) => Colors.grey),
       ),
       visualDensity: VisualDensity.adaptivePlatformDensity,
       useMaterial3: true,
@@ -183,13 +183,13 @@ class AppTheme {
         backgroundColor: MyColors.kGreenColorTint2,
         foregroundColor: Colors.white,
       ),
-      splashColor: Colors.white.withOpacity(0.5),
+      splashColor: Colors.white.withValues(alpha:0.5),
       // splashFactory: NoSplash.splashFactory,
       splashFactory: InkSplash.splashFactory,
 
       checkboxTheme: CheckboxThemeData(
-        checkColor: MaterialStateProperty.all(Colors.white),
-        fillColor: MaterialStateProperty.all(MyColors.kGreenColor),
+        checkColor: WidgetStateProperty.all(Colors.white),
+        fillColor: WidgetStateProperty.all(MyColors.kGreenColor),
         side: BorderSide(
           color: Colors.grey.shade800,
           width: 1.5,
@@ -240,13 +240,13 @@ class AppTheme {
   static ThemeData dark() {
     return ThemeData(
       switchTheme: SwitchThemeData(
-        thumbColor: MaterialStateColor.resolveWith((states) {
-          if (states.contains(MaterialState.selected)) {
+        thumbColor: WidgetStateColor.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
             return MyColors.kGreenColor;
           }
           return Colors.white;
         }),
-        trackColor: MaterialStateColor.resolveWith((states) => Colors.grey),
+        trackColor: WidgetStateColor.resolveWith((states) => Colors.grey),
       ),
       visualDensity: VisualDensity.adaptivePlatformDensity,
       useMaterial3: true,
@@ -259,11 +259,11 @@ class AppTheme {
         backgroundColor: MyColors.kGreenColorTint2,
         foregroundColor: Colors.white,
       ),
-      splashColor: Colors.white.withOpacity(0.5),
+      splashColor: Colors.white.withValues(alpha:0.5),
       splashFactory: InkSplash.splashFactory,
       checkboxTheme: CheckboxThemeData(
-        checkColor: MaterialStateProperty.all(Colors.white),
-        fillColor: MaterialStateProperty.all(MyColors.kGreenColor),
+        checkColor: WidgetStateProperty.all(Colors.white),
+        fillColor: WidgetStateProperty.all(MyColors.kGreenColor),
         side: BorderSide(
           color: Colors.grey.shade800,
           width: 1.5,

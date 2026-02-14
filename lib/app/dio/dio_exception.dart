@@ -5,9 +5,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
-class DioException {
+class DioExceptionHelper {
   void dioError(Object e) {
-    if (e is DioError) {
+    if (e is DioException) {
       if (e.response?.statusCode == 401) {
         AppToast.showToast('Invalid input', Colors.red);
         // SnackBarPop.popUp(

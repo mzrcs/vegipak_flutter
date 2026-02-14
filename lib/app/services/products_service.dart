@@ -1,36 +1,170 @@
-import 'dart:developer';
-import 'package:dio/dio.dart';
-import '../core/api/api.dart';
 import '../model/product/product_model.dart';
-// import '../dio/dio_exception.dart';
+
+const _potato = 'assets/images/vegi/potato.png';
+const _carrot = 'assets/images/vegi/carrot.png';
 
 class ProductServices {
   Future<dynamic> vegitableProducts(context) async {
-    // Dio dios = await ApiInterceptor().getApiUser();
-    try {
-      Response response = await Dio().get(
-        "$BASE_URL/product/show",
-        options: Options(headers: await headerWithAuth()),
-      );
+    await Future.delayed(const Duration(milliseconds: 500));
 
-      log('statusCode ${response.statusCode}');
-
-      if (response.statusCode == 200) {
-        final List<ProductModel> productList =
-            (response.data['products'] as List)
-                .map((e) => ProductModel.fromJson(e))
-                .toList();
-
-        // Convert raw data to model
-        return productList;
-      }
-    } on DioError catch (e) {
-      log('e ${e.message.toString()}');
-
-      if (e.response != null) {
-        throw e.response!.statusCode!;
-      }
-    }
-    return null;
+    final now = DateTime.now().toIso8601String();
+    return <ProductModel>[
+      ProductModel(
+        id: 1,
+        englishName: 'Potato',
+        urduName: 'آلو',
+        description: 'Fresh potatoes',
+        unit: 'Kg',
+        regularPrice: 80,
+        salePrice: 60,
+        imageUrl: _potato,
+        status: 1,
+        createAt: now,
+        updateAt: now,
+      ),
+      ProductModel(
+        id: 2,
+        englishName: 'Tomato',
+        urduName: 'ٹماٹر',
+        description: 'Fresh red tomatoes',
+        unit: 'Kg',
+        regularPrice: 120,
+        salePrice: 100,
+        imageUrl: _carrot,
+        status: 1,
+        createAt: now,
+        updateAt: now,
+      ),
+      ProductModel(
+        id: 3,
+        englishName: 'Onion',
+        urduName: 'پیاز',
+        description: 'Fresh onions',
+        unit: 'Kg',
+        regularPrice: 100,
+        salePrice: 80,
+        imageUrl: _potato,
+        status: 1,
+        createAt: now,
+        updateAt: now,
+      ),
+      ProductModel(
+        id: 4,
+        englishName: 'Carrot',
+        urduName: 'گاجر',
+        description: 'Fresh orange carrots',
+        unit: 'Kg',
+        regularPrice: 90,
+        salePrice: 70,
+        imageUrl: _carrot,
+        status: 1,
+        createAt: now,
+        updateAt: now,
+      ),
+      ProductModel(
+        id: 5,
+        englishName: 'Spinach',
+        urduName: 'پالک',
+        description: 'Fresh green spinach',
+        unit: 'Bundle',
+        regularPrice: 50,
+        salePrice: 30,
+        imageUrl: _potato,
+        status: 1,
+        createAt: now,
+        updateAt: now,
+      ),
+      ProductModel(
+        id: 6,
+        englishName: 'Capsicum',
+        urduName: 'شملہ مرچ',
+        description: 'Fresh green capsicum',
+        unit: 'Kg',
+        regularPrice: 200,
+        salePrice: 160,
+        imageUrl: _carrot,
+        status: 1,
+        createAt: now,
+        updateAt: now,
+      ),
+      ProductModel(
+        id: 7,
+        englishName: 'Cucumber',
+        urduName: 'کھیرا',
+        description: 'Fresh cucumbers',
+        unit: 'Kg',
+        regularPrice: 80,
+        salePrice: 60,
+        imageUrl: _potato,
+        status: 1,
+        createAt: now,
+        updateAt: now,
+      ),
+      ProductModel(
+        id: 8,
+        englishName: 'Bitter Gourd',
+        urduName: 'کریلا',
+        description: 'Fresh bitter gourd',
+        unit: 'Kg',
+        regularPrice: 120,
+        salePrice: 100,
+        imageUrl: _carrot,
+        status: 1,
+        createAt: now,
+        updateAt: now,
+      ),
+      ProductModel(
+        id: 9,
+        englishName: 'Lady Finger',
+        urduName: 'بھنڈی',
+        description: 'Fresh lady finger (okra)',
+        unit: 'Kg',
+        regularPrice: 100,
+        salePrice: 80,
+        imageUrl: _potato,
+        status: 1,
+        createAt: now,
+        updateAt: now,
+      ),
+      ProductModel(
+        id: 10,
+        englishName: 'Cabbage',
+        urduName: 'بند گوبھی',
+        description: 'Fresh green cabbage',
+        unit: 'Piece',
+        regularPrice: 70,
+        salePrice: 50,
+        imageUrl: _carrot,
+        status: 1,
+        createAt: now,
+        updateAt: now,
+      ),
+      ProductModel(
+        id: 11,
+        englishName: 'Cauliflower',
+        urduName: 'پھول گوبھی',
+        description: 'Fresh white cauliflower',
+        unit: 'Piece',
+        regularPrice: 80,
+        salePrice: 60,
+        imageUrl: _potato,
+        status: 1,
+        createAt: now,
+        updateAt: now,
+      ),
+      ProductModel(
+        id: 12,
+        englishName: 'Green Chilli',
+        urduName: 'ہری مرچ',
+        description: 'Fresh green chillies',
+        unit: 'Kg',
+        regularPrice: 150,
+        salePrice: 120,
+        imageUrl: _carrot,
+        status: 1,
+        createAt: now,
+        updateAt: now,
+      ),
+    ];
   }
 }

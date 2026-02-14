@@ -32,7 +32,7 @@ class ThankyouOrder extends StatelessWidget {
                   const SizedBox(height: 30),
                   CircleAvatar(
                     radius: 40,
-                    backgroundColor: Colors.green.withOpacity(0.9),
+                    backgroundColor: Colors.green.withValues(alpha:0.9),
                     child:
                         const Icon(Icons.check, color: Colors.white, size: 46),
                   ),

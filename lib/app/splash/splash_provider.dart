@@ -24,7 +24,7 @@ class SplashProvider extends ChangeNotifier {
         isIntroScreenShown = sp.getBool('onboard') ?? false;
         signinCheck = await storage.read(key: 'token');
 
-        print('signinCheck: ' + signinCheck.toString());
+        debugPrint('signinCheck: ${signinCheck.toString()}');
         // print('isIntroScreenShown $isIntroScreenShown');
 
         // print('email ' + email.toString());
@@ -32,9 +32,9 @@ class SplashProvider extends ChangeNotifier {
           router.pushNamedAndRemoveUntil(RouteName.home, (route) => false);
         } else {
           if (signinCheck == null) {
-            print('isIntroScreenShown else $isIntroScreenShown');
+            debugPrint('isIntroScreenShown else $isIntroScreenShown');
             if (!isIntroScreenShown) {
-              print('show on board screen!');
+              debugPrint('show on board screen!');
               await sp.setBool('onboard', true);
 
               router.pushNamedAndRemoveUntil(

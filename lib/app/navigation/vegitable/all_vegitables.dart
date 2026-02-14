@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -292,7 +290,7 @@ class _AllVegitablesState extends State<AllVegitables> {
                                     itemCount:
                                         searchProduct.searchProductList.length,
                                     itemBuilder: (context, index) {
-                                      print(value.searchProductList.length);
+                                      debugPrint('${value.searchProductList.length}');
 
                                       var product = searchProduct
                                           .searchProductList[index];

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 const iHeight3 = SizedBox(height: 3);
 const iHeight8 = SizedBox(height: 8);
-const iHeight10 = SizedBox(width: 10);
+const iHeight10 = SizedBox(height: 10);
 const iHeight17 = SizedBox(height: 17);
 const iHeight18 = SizedBox(height: 18);
 const iHeight20 = SizedBox(height: 20);

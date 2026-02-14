@@ -1,5 +1,4 @@
 import 'package:animated_flip_counter/animated_flip_counter.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -168,14 +167,9 @@ class CustomDialogBox extends StatelessWidget {
                     ),
                     child: Hero(
                       tag: product,
-                      child: CachedNetworkImage(
-                        fadeInDuration: const Duration(milliseconds: 300),
-                        imageBuilder: (context, imageProvider) => Container(
-                          decoration: BoxDecoration(
-                            image: DecorationImage(image: imageProvider),
-                          ),
-                        ),
-                        imageUrl: product.imageUrl,
+                      child: Image.asset(
+                        product.imageUrl,
+                        fit: BoxFit.contain,
                       ),
                     ),
                   ),

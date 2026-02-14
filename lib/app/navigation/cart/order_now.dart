@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,7 +7,6 @@ import 'package:vegipak/app/navigation/cart/provider/cart_provider.dart';
 import '../../components/dropdown_widget.dart';
 import '../../components/no_internet_widget.dart';
 import '../../core/constants/my_colors.dart';
-import '../../utils/utils.dart';
 import '../../components/textfield_widget.dart';
 
 class OrderNow extends StatefulWidget {
@@ -218,7 +216,7 @@ class _OrderNowState extends State<OrderNow> {
                   color: Colors.green,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.grey.withOpacity(0.3),
+                      color: Colors.grey.withValues(alpha:0.3),
                       spreadRadius: 1.0,
                       blurRadius: 10,
                       offset: Offset(0.h, 6.w),

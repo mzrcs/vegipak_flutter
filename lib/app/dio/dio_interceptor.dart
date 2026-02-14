@@ -26,7 +26,7 @@ class ApiInterceptor {
           //--------------------onresponse
           return handler.next(response);
         },
-        onError: (DioError e, handler) async {
+        onError: (DioException e, handler) async {
           //--------------------onerror
           if (e.response != null) {
             if (e.response?.statusCode == 403 &&
@@ -68,7 +68,7 @@ class ApiInterceptor {
                 );
                 return handler.resolve(response);
               } catch (e) {
-                DioException().dioError(e);
+                DioExceptionHelper().dioError(e);
               }
             }
           } else {

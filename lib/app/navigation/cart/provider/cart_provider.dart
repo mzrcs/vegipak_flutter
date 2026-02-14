@@ -130,7 +130,7 @@ class CartProvider extends ChangeNotifier {
         notifyListeners();
       }
     }
-    print('selectedAreaName $selectedAreaName');
+    debugPrint('selectedAreaName $selectedAreaName');
   }
 
   Future<void> getSavedData(context) async {
@@ -187,7 +187,6 @@ class CartProvider extends ChangeNotifier {
         );
 
         await _orderServices.createOrder(model: myOrderModel).then((value) {
-          print('value $value');
           if (value != null) {
             setLoading(false);
             Map<String, dynamic> responseData = value;
@@ -195,6 +194,7 @@ class CartProvider extends ChangeNotifier {
             log('status ${responseData['status']}');
 
             if (responseData['status'] == 'Success') {
+              if (!context.mounted) return;
               Utils.snackBarPopUp(
                   context, "Order Created Successfully", Colors.green);
 
@@ -208,8 +208,7 @@ class CartProvider extends ChangeNotifier {
             } else if (responseData['status'] == 500) {
               List<dynamic> errorMessages = responseData['message'];
               for (dynamic errorMessage in errorMessages) {
-                print('Error Message: $errorMessage');
-
+                if (!context.mounted) return;
                 Utils.snackBarPopUp(
                   context,
                   errorMessage,

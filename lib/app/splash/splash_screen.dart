@@ -2,10 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vegipak/app/custom/annotated_widget.dart';
-import 'package:vegipak/app/splash/splash_provider.dart';
 // import '../custom/annotated_widget.dart';
 import '../components/logo_widget.dart';
 import '../utils/routes/routes_name.dart';
@@ -45,8 +43,8 @@ class _SplashScreenState extends State<SplashScreen> {
     final isIntroScreenShown = preferences.getBool('onBoardShown') ?? false;
     final signinCheck = await storage.read(key: 'token');
 
-    print('isIntroScreenShown $isIntroScreenShown');
-    print('signinCheck $signinCheck');
+    debugPrint('isIntroScreenShown $isIntroScreenShown');
+    debugPrint('signinCheck $signinCheck');
 
     if (!isIntroScreenShown) {
       await preferences.setBool('onBoardShown', true);

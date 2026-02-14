@@ -133,7 +133,7 @@ class MyOrderList extends StatelessWidget {
                                                   children: [
                                                     SizedBox(
                                                       width: 28.w,
-                                                      child: Image.network(cart
+                                                      child: Image.asset(cart
                                                           .product.imageUrl),
                                                     ),
                                                     SizedBox(width: 8.w),

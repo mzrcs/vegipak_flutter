@@ -15,7 +15,6 @@ import 'package:provider/provider.dart';
 import 'package:vegipak/app/utils/routes/routes_name.dart';
 import 'app/navigation/navigation_bar/provider/index_navigation.dart';
 import 'app/navigation/profile/provider/profile_provider.dart';
-import 'app/splash/splash_provider.dart';
 import 'app/utils/theme/app_theme.dart';
 
 void main() {

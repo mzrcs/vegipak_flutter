@@ -154,7 +154,7 @@ class ProfileProvider extends ChangeNotifier {
         notifyListeners();
       }
     }
-    print('selectedAreaName $selectedAreaName');
+    debugPrint('selectedAreaName $selectedAreaName');
   }
 
   Future<void> getSavedData(context) async {
@@ -219,6 +219,7 @@ class ProfileProvider extends ChangeNotifier {
 
           Fluttertoast.showToast(msg: 'Profile Update Success!');
 
+          if (!context.mounted) return;
           Navigator.pop(context);
         } else {
           setLoading2(false);
@@ -257,6 +258,7 @@ class ProfileProvider extends ChangeNotifier {
             msg: 'Password Updated successfully.',
           );
 
+          if (!context.mounted) return;
           Navigator.pop(context);
         } else {
           setLoading2(false);

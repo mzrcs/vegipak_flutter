@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 bool isEmailValid(String value) {
@@ -33,14 +34,13 @@ String buildQueryStringFromMap(Map<String, Object> params) {
   return queryParams;
 }
 
-Future<void> openURL(url) async {
+Future<void> openURL(String url) async {
   try {
-    if (await canLaunch(url)) {
-      await launch(url);
-    } else {
-      print('Could not launch $url');
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri);
     }
   } catch (error) {
-    print(error);
+    debugPrint('Could not launch $url: $error');
   }
 }

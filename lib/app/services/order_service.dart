@@ -1,64 +1,13 @@
-import 'dart:convert';
-import 'dart:developer';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:vegipak/app/model/order/my_order_model.dart';
-import '../core/api/api.dart';
-import '../dio/dio_exception.dart';
-import '../dio/dio_interceptor.dart';
+import '../model/cart/cart_model.dart';
+import '../model/product/product_model.dart';
 import '../model/user/area_model.dart';
 
 class OrderService {
-  // final _api = Api();
-
   Future<dynamic> createOrder({required MyOrderModel model}) async {
-    // Dio dios = await ApiInterceptor().getApiUser();
-
-    try {
-      // Response response = await _api.sendRequest.post(
-      //   "/order/store",
-      //   data: jsonEncode(model.toJson()),
-      // );
-
-      // Response response = await dios.post(
-      //   "$BASE_URL/order/storeasdadad",
-      //   data: jsonEncode(model.toJson()),
-      // );
-
-      Response response = await Dio().post(
-        "$BASE_URL/order/store",
-        data: jsonEncode(model.toJson()),
-        options: Options(headers: await headerWithAuth()),
-      );
-
-      log('order statuscode ${response.statusCode}');
-      log('order response store $response');
-      log('order response data ${response.data}');
-
-      if (response.statusCode == 200) {
-        if (response.data == null) {
-          return null;
-        } else {
-          return response.data;
-        }
-      } else {
-        log('response $response');
-        return null;
-      }
-
-      // // Convert raw data to model
-      // return apiResponse.data;
-    } on DioError catch (e) {
-      // log(e.message.toString());
-      // DioException().dioError(e);
-
-      log('e ${e.message.toString()}');
-
-      if (e.response != null) {
-        throw e.response!.statusCode!;
-      }
-    }
-    return null;
+    await Future.delayed(const Duration(milliseconds: 500));
+    return {'status': 'Success'};
   }
 
   Future<List<MyOrderModel>?> getMyOrders({
@@ -66,77 +15,118 @@ class OrderService {
     required String currentDate,
     required String lastWeekDate,
   }) async {
-    // Dio dios = await ApiInterceptor().getApiUser();
-    try {
-      // Response response = await dios
-      //     .get("$BASE_URL/order/show23?to=$currentDate&from=$lastWeekDate");
+    await Future.delayed(const Duration(milliseconds: 400));
 
-      Response response = await Dio().get(
-        "$BASE_URL/order/show?to=$currentDate&from=$lastWeekDate",
-        options: Options(headers: await headerWithAuth()),
-      );
+    final now = DateTime.now().toIso8601String();
+    final potato = ProductModel(
+      id: 1,
+      englishName: 'Potato',
+      urduName: 'آلو',
+      description: 'Fresh potatoes',
+      unit: 'Kg',
+      regularPrice: 80,
+      salePrice: 60,
+      imageUrl: 'assets/images/vegi/potato.png',
+      status: 1,
+      createAt: now,
+      updateAt: now,
+    );
+    final tomato = ProductModel(
+      id: 2,
+      englishName: 'Tomato',
+      urduName: 'ٹماٹر',
+      description: 'Fresh red tomatoes',
+      unit: 'Kg',
+      regularPrice: 120,
+      salePrice: 100,
+      imageUrl: 'assets/images/vegi/carrot.png',
+      status: 1,
+      createAt: now,
+      updateAt: now,
+    );
+    final onion = ProductModel(
+      id: 3,
+      englishName: 'Onion',
+      urduName: 'پیاز',
+      description: 'Fresh onions',
+      unit: 'Kg',
+      regularPrice: 100,
+      salePrice: 80,
+      imageUrl: 'assets/images/vegi/potato.png',
+      status: 1,
+      createAt: now,
+      updateAt: now,
+    );
 
-      log('response myOrder ${response.data}');
-
-      // ApiResponse apiResponse = ApiResponse.fromResponse(response);
-
-      final List<MyOrderModel> orderList = (response.data['orders'] as List)
-          .map((e) => MyOrderModel.fromJson(e))
-          .toList();
-
-      // Convert raw data to model
-      return orderList;
-    } on DioError catch (e) {
-      // log(e.message.toString());
-      // DioException().dioError(e);
-
-      log('e ${e.message.toString()}');
-
-      if (e.response != null) {
-        throw e.response!.statusCode!;
-      }
-    }
-    return null;
+    return [
+      MyOrderModel(
+        id: 101,
+        userId: 1,
+        phone: '03001234567',
+        areaId: 1,
+        address: 'Model Town, Lahore',
+        note: 'Please deliver before 5 PM',
+        status: 'Delivered',
+        total: 220,
+        createdAt: DateTime.now().subtract(const Duration(days: 3)).toIso8601String(),
+        updatedAt: now,
+        cartItems: [
+          CartModel(
+            id: 1,
+            orderId: 101,
+            productId: 1,
+            productPrice: 60,
+            quantity: 2,
+            product: potato,
+          ),
+          CartModel(
+            id: 2,
+            orderId: 101,
+            productId: 2,
+            productPrice: 100,
+            quantity: 1,
+            product: tomato,
+          ),
+        ],
+      ),
+      MyOrderModel(
+        id: 102,
+        userId: 1,
+        phone: '03001234567',
+        areaId: 2,
+        address: 'Gulberg, Lahore',
+        note: '',
+        status: 'Pending',
+        total: 240,
+        createdAt: DateTime.now().subtract(const Duration(days: 1)).toIso8601String(),
+        updatedAt: now,
+        cartItems: [
+          CartModel(
+            id: 3,
+            orderId: 102,
+            productId: 3,
+            productPrice: 80,
+            quantity: 3,
+            product: onion,
+          ),
+        ],
+      ),
+    ];
   }
 
-  // Future<dynamic> vegitableProducts(context) async {
-  //   // Dio dios = await ApiInterceptor().getApiUser();
-  //   try {
-  //     Response response = await Dio().get(
-  //       "$BASE_URL/product/show33",
-  //       options: Options(headers: await headerWithAuth()),
-  //     );
-
-  //     log('statusCode ${response.statusCode}');
-
-  //     if (response.statusCode == 200) {
-  //       final List<ProductModel> productList =
-  //           (response.data['products'] as List)
-  //               .map((e) => ProductModel.fromJson(e))
-  //               .toList();
-
-  //       // Convert raw data to model
-  //       return productList;
-  //     }
-  //   } on DioError catch (e) {
-  //     log('e ${e.message.toString()}');
-
-  //     if (e.response != null) {
-  //       throw e.response!.statusCode!;
-  //     }
-  //   }
-  //   return null;
-  // }
-
   Future<AreaModel?> districtAreas() async {
-    Dio dios = await ApiInterceptor().getApiUser();
-    try {
-      Response response = await dios.get("$BASE_URL/district-area/show");
-
-      return AreaModel.fromJson(response.data);
-    } on DioError catch (e) {
-      DioException().dioError(e);
-    }
-    return null;
+    await Future.delayed(const Duration(milliseconds: 300));
+    return AreaModel(
+      districtAreas: [
+        DistrictAreas(id: 1, cityDistrictId: 1, name: 'Model Town'),
+        DistrictAreas(id: 2, cityDistrictId: 1, name: 'Gulberg'),
+        DistrictAreas(id: 3, cityDistrictId: 1, name: 'DHA Phase 5'),
+        DistrictAreas(id: 4, cityDistrictId: 1, name: 'Johar Town'),
+        DistrictAreas(id: 5, cityDistrictId: 1, name: 'Bahria Town'),
+        DistrictAreas(id: 6, cityDistrictId: 1, name: 'Garden Town'),
+        DistrictAreas(id: 7, cityDistrictId: 1, name: 'Township'),
+        DistrictAreas(id: 8, cityDistrictId: 1, name: 'Iqbal Town'),
+      ],
+    );
   }
 }

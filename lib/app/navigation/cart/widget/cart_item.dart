@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -26,14 +25,9 @@ class CartItem extends StatelessWidget {
         contentPadding: EdgeInsets.symmetric(horizontal: 8.w),
         leading: SizedBox(
           width: 30.w,
-          child: CachedNetworkImage(
-            fadeInDuration: const Duration(milliseconds: 300),
-            imageBuilder: (context, imageProvider) => Container(
-              decoration: BoxDecoration(
-                image: DecorationImage(image: imageProvider),
-              ),
-            ),
-            imageUrl: product.imageUrl,
+          child: Image.asset(
+            product.imageUrl,
+            fit: BoxFit.contain,
           ),
         ),
         trailing: AddOrRemoveButton(icon: Icons.close, onTap: onPressed),

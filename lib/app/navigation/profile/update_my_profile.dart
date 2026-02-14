@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 // import 'package:animated_custom_dropdown/custom_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,12 +5,9 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:vegipak/app/components/button_widget.dart';
 import 'package:vegipak/app/custom/annotated_widget.dart';
-import 'package:vegipak/screens/my_cart.dart';
 import '../../components/dropdown_widget.dart';
 import '../../components/textfield_widget.dart';
 import '../../core/constants/my_colors.dart';
-import '../../model/user/area_model.dart';
-import '../../utils/utils.dart';
 import 'provider/profile_provider.dart';
 
 class UpdateMyProfile extends StatefulWidget {
